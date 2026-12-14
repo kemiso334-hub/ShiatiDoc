@@ -193,7 +193,7 @@ public class DocViewerActivity extends Activity implements DocPageView.PageChang
         // Toolbar
         toolbar = new LinearLayout(this);
         toolbar.setOrientation(LinearLayout.HORIZONTAL);
-        toolbar.setBackgroundColor(Color.parseColor("#F2EDE1"));
+        toolbar.setBackgroundColor(Color.parseColor("#E2F0E7"));
         toolbar.setPadding(dp(6), dp(6), dp(6), dp(6));
         toolbar.setGravity(Gravity.CENTER_VERTICAL);
 
@@ -326,7 +326,7 @@ public class DocViewerActivity extends Activity implements DocPageView.PageChang
 
         // Thumbnail strip (hidden by default)
         thumbStrip = new HorizontalScrollView(this);
-        thumbStrip.setBackgroundColor(Color.parseColor("#E3DCCB"));
+        thumbStrip.setBackgroundColor(Color.parseColor("#DCEEE3"));
         thumbStrip.setVisibility(View.GONE);
         thumbContainer = new LinearLayout(this);
         thumbContainer.setOrientation(LinearLayout.HORIZONTAL);
@@ -344,7 +344,7 @@ public class DocViewerActivity extends Activity implements DocPageView.PageChang
         // Bottom bar
         bottomBar = new LinearLayout(this);
         bottomBar.setOrientation(LinearLayout.HORIZONTAL);
-        bottomBar.setBackgroundColor(Color.parseColor("#F2EDE1"));
+        bottomBar.setBackgroundColor(Color.parseColor("#E2F0E7"));
         bottomBar.setPadding(dp(6), dp(6), dp(6), dp(6));
         bottomBar.setGravity(Gravity.CENTER_VERTICAL);
 
@@ -385,7 +385,7 @@ public class DocViewerActivity extends Activity implements DocPageView.PageChang
         // Transient page pill: shows the position briefly while the bars
         // are hidden, then fades away so reading stays undisturbed.
         pagePill = new TextView(this);
-        pagePill.setTextColor(Color.parseColor("#F5F1E6"));
+        pagePill.setTextColor(Color.parseColor("#EAF7EF"));
         pagePill.setTextSize(12);
         pagePill.setGravity(Gravity.CENTER);
         pagePill.setPadding(dp(16), dp(7), dp(16), dp(7));
@@ -447,22 +447,22 @@ public class DocViewerActivity extends Activity implements DocPageView.PageChang
         GradientDrawable g = new GradientDrawable();
         g.setCornerRadius(dp(14));
         g.setColor(nightMode ? Color.argb(205, 40, 40, 40) : Color.argb(205, 255, 255, 255));
-        g.setStroke(dp(1), nightMode ? Color.argb(120, 255, 255, 255) : Color.argb(120, 120, 125, 110));
+        g.setStroke(dp(1), nightMode ? Color.argb(120, 255, 255, 255) : Color.argb(120, 11, 107, 68));
         return g;
     }
 
     private GradientDrawable makeBarBg() {
         GradientDrawable g = new GradientDrawable();
         g.setCornerRadius(dp(18));
-        g.setColor(nightMode ? Color.argb(178, 16, 16, 16) : Color.argb(178, 242, 237, 225));
-        g.setStroke(dp(1), nightMode ? Color.argb(90, 255, 255, 255) : Color.argb(90, 90, 95, 80));
+        g.setColor(nightMode ? Color.argb(178, 16, 16, 16) : Color.argb(178, 226, 240, 231));
+        g.setStroke(dp(1), nightMode ? Color.argb(90, 255, 255, 255) : Color.argb(90, 11, 107, 68));
         return g;
     }
 
     private GradientDrawable makePillBg() {
         GradientDrawable g = new GradientDrawable();
         g.setCornerRadius(dp(16));
-        g.setColor(Color.argb(205, 24, 28, 24));
+        g.setColor(Color.argb(205, 6, 61, 40));
         return g;
     }
 

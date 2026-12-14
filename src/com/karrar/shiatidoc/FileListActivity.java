@@ -45,6 +45,14 @@ import java.util.Map;
 
 public class FileListActivity extends Activity {
 
+    private android.graphics.drawable.GradientDrawable cardBg() {
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setCornerRadius(14 * getResources().getDisplayMetrics().density);
+        g.setColor(android.graphics.Color.WHITE);
+        g.setStroke((int) (getResources().getDisplayMetrics().density), 0xFFD8EADD);
+        return g;
+    }
+
     private List<File> allFiles = new ArrayList<>();
     private List<File> shownFiles = new ArrayList<>();
     private GridView gridView;
@@ -79,7 +87,7 @@ public class FileListActivity extends Activity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.parseColor("#F3EFE7"));
+        root.setBackgroundColor(Color.parseColor("#F3F8F4"));
         root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
             @Override
             public android.view.WindowInsets onApplyWindowInsets(View v, android.view.WindowInsets insets) {
@@ -98,7 +106,7 @@ public class FileListActivity extends Activity {
         // Header bar
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.VERTICAL);
-        header.setBackgroundColor(Color.parseColor("#3E5648"));
+        header.setBackgroundColor(Color.parseColor("#0B6B44"));
         header.setPadding(20, 16, 20, 12);
 
         headerView = new TextView(this);
@@ -120,8 +128,8 @@ public class FileListActivity extends Activity {
         searchBox = new EditText(this);
         searchBox.setHint("🔍 ابحث عن مستند...");
         searchBox.setTextColor(Color.WHITE);
-        searchBox.setHintTextColor(Color.parseColor("#C8D6C4"));
-        searchBox.setBackgroundColor(Color.parseColor("#58705F"));
+        searchBox.setHintTextColor(Color.parseColor("#BFE3CF"));
+        searchBox.setBackgroundColor(Color.parseColor("#0E5B38"));
         searchBox.setPadding(20, 12, 20, 12);
         searchBox.setSingleLine(true);
         LinearLayout.LayoutParams searchLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
@@ -172,7 +180,7 @@ public class FileListActivity extends Activity {
         gridView.setHorizontalSpacing(14);
         gridView.setPadding(14, 14, 14, 14);
         gridView.setClipToPadding(false);
-        gridView.setCacheColorHint(Color.parseColor("#F3EFE7"));
+        gridView.setCacheColorHint(Color.parseColor("#F3F8F4"));
         gridView.setSmoothScrollbarEnabled(true);
         bookAdapter = new BookAdapter();
         gridView.setAdapter(bookAdapter);
@@ -389,7 +397,7 @@ public class FileListActivity extends Activity {
         if (cached != null) return cached;
         String ext = ExternalOpener.extensionOf(f.getName()).toUpperCase(java.util.Locale.ROOT);
         int bg;
-        if (ext.equals("DOC") || ext.equals("DOCX")) bg = Color.parseColor("#2B579A");
+        if (ext.equals("DOC") || ext.equals("DOCX")) bg = Color.parseColor("#0B6B44");
         else if (ext.equals("XLS") || ext.equals("XLSX") || ext.equals("ODS")) bg = Color.parseColor("#217346");
         else if (ext.equals("PPT") || ext.equals("PPTX") || ext.equals("ODP")) bg = Color.parseColor("#D24726");
         else if (ext.equals("ODT")) bg = Color.parseColor("#5B7553");
@@ -430,12 +438,12 @@ public class FileListActivity extends Activity {
             if (convertView == null) {
                 card = new LinearLayout(FileListActivity.this);
                 card.setOrientation(LinearLayout.VERTICAL);
-                card.setBackgroundColor(Color.WHITE);
+                card.setBackground(cardBg());
                 card.setPadding(10, 10, 10, 12);
 
                 thumb = new ImageView(FileListActivity.this);
                 thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                thumb.setBackgroundColor(Color.parseColor("#EDE8DE"));
+                thumb.setBackgroundColor(Color.parseColor("#EAF5EF"));
                 LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, 220);
                 thumb.setLayoutParams(tp);
@@ -445,13 +453,13 @@ public class FileListActivity extends Activity {
                 title.setTextSize(13);
                 title.setMaxLines(2);
                 title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-                title.setTextColor(Color.parseColor("#212121"));
+                title.setTextColor(Color.parseColor("#14231B"));
                 title.setPadding(4, 10, 4, 0);
                 card.addView(title);
 
                 sub = new TextView(FileListActivity.this);
                 sub.setTextSize(11);
-                sub.setTextColor(Color.parseColor("#757575"));
+                sub.setTextColor(Color.parseColor("#64796B"));
                 sub.setPadding(4, 4, 4, 0);
                 card.addView(sub);
                 card.setTag(new ViewHolder(thumb, title, sub));
